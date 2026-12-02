@@ -15,7 +15,7 @@
         <junit.version>5.10.2</junit.version>
 
         <!-- SonarQube Configuration (Ensure projectKey matches SonarQube UI) -->
-        <sonar.projectKey>simple-calculator1</sonar.projectKey>
+        <sonar.projectKey>simple-calculator</sonar.projectKey>
         <sonar.projectName>Simple Calculator</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
     </properties>
