@@ -1,9 +1,11 @@
 pipeline {
     agent any
+
     tools {
-        jdk 'JDK-25'
-        maven 'Maven-3.10'
+        jdk 'JDK 17'
+        maven 'Maven-Local'
     }
+
     stages {
         stage('SCM Synchronization') {
             steps {
@@ -11,12 +13,14 @@ pipeline {
                 checkout scm
             }
         }
+
         stage('Static Verification') {
             steps {
                 echo 'Validating Maven project'
                 bat 'mvn validate'
             }
         }
+
         stage('Compilation & Automated Testing') {
             steps {
                 echo 'Compiling and executing JUnit tests'
@@ -24,10 +28,11 @@ pipeline {
             }
             post {
                 always {
-                    junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+                    junit '**/target/surefire-reports/*.xml'
                 }
             }
         }
+
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis'
@@ -37,6 +42,7 @@ pipeline {
             }
         }
     }
+
     post {
         success {
             echo 'Build and SonarQube analysis completed!'
