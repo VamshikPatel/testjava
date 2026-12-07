@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     tools {
-        maven 'maven'
         jdk 'jdk21'
     }
 
@@ -22,7 +21,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
-                bat 'mvn clean package'
+                bat '"C:\\ProgramData\\Jenkins\\.jenkins\\tools\\hudson.tasks.Maven_MavenInstallation\\maven\\bin\\mvn.cmd" clean package'
             }
         }
 
