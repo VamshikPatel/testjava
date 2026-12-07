@@ -3,6 +3,7 @@ pipeline {
 
     tools {
         maven 'maven'
+        jdk 'jdk21'
     }
 
     environment {
@@ -15,7 +16,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/VamshikPatel/testjava.git'
+                    url: 'https://github.com'
             }
         }
 
@@ -37,7 +38,7 @@ pipeline {
             steps {
                 script {
                     docker.withRegistry(
-                        'https://index.docker.io/v1/',
+                        'https://docker.io',
                         DOCKER_CREDENTIALS
                     ) {
                         docker.image(
