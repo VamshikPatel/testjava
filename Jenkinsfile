@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'maven'
+    }
+
     environment {
         DOCKER_IMAGE = 'vamshikpatel/jenkins-java-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
@@ -11,7 +15,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/VamshikPatel/testJava.git'
+                    url: 'https://github.com/VamshikPatel/testjava.git'
             }
         }
 
